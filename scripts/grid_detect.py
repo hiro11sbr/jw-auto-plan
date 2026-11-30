@@ -527,24 +527,8 @@ def classify(edges, cfg):
             for d in (1, -1):
                 path = []
                 t = st + d
-                def hidden_to_crossing(t, d=d, strong=strong):
-                    # 文字で隠れた1辺（建具線＋文字がほぼ全部、建具線も少し見える）の先が、直交する壁の節点
-                    # （プラン6 2F 物入の両開き：「物入」の文字で片側の辺が切れ、両開きが消えた。user 11/18 の 71）
-                    e = row.get(t)
-                    if not (g.get("fitting_text_grow_crossing", False) and e and e["cls"] == "none" and not e.get("stair")):
-                        return False
-                    f = e["f"]
-                    if f["fit"] + f.get("text", 0) < g.get("fitting_text_only_frac", 0.9) or f.get("text", 0) <= 0:
-                        return False
-                    # 元の建具がはっきりしているか、この辺にも建具の線が少し見えること（文字だけの辺を、はっきり
-                    # しない建具から延ばすと、物入の真ん中の「物入」の文字が壁になった。user 11/18）
-                    if not (strong or f["fit"] >= g["fitting_text_min_fit"]):
-                        return False
-                    return crossing_wall(h, ln, t + 1 if d == 1 else t)
-
                 while len(path) < g["fitting_grow_max_edges"] and (
-                        (strong and growable(row.get(t), not path)) or (not path and text_gap(row.get(t), row.get(t + d)))
-                        or (not path and hidden_to_crossing(t))):
+                        (strong and growable(row.get(t), not path)) or (not path and text_gap(row.get(t), row.get(t + d)))):
                     path.append(t)
                     node = t + 1 if d == 1 else t  # grid node at the far end of edge t
                     if row.get(t + d, {}).get("cls") in ("wall", "koshi") or crossing_wall(h, ln, node):
@@ -587,37 +571,6 @@ def classify(edges, cfg):
                 return e_
         return None
 
-    def infer_end_wall(h, ln, node):
-        """建具の端（点 (node, ln)）から、直交する通り（node）に沿って両向きに最大 infer_end_max_edges 区間たどり、
-        途中の区間が「壁・建具・腰壁・文字」でほぼ埋まり（文字が少しはある）、その先に壁（同じ通りの壁か
-        直交する壁）があれば、その区間の並びを返す（そこに文字で隠れた仕切り壁がある）。なければ None"""
-        rowc = lines.get((not h, node), {})
-        if float(ln).is_integer():
-            firsts = {-1: int(ln) - 1, 1: int(ln)}
-        else:
-            firsts = {-1: math.floor(ln), 1: math.floor(ln)}
-        best = None
-        for d in (-1, 1):
-            path, s = [], firsts[d]
-            for _k in range(g.get("infer_end_max_edges", 2)):
-                e_ = rowc.get(s)
-                if not e_ or e_.get("stair"):
-                    break
-                if e_["cls"] in solid:
-                    break
-                f_ = e_["f"]
-                if f_["int"] + f_["ext"] + f_["fit"] + f_.get("koshi", 0) + f_.get("text", 0) < g.get("infer_end_min_cover", 0.8):
-                    break
-                path.append(e_)
-                far = s if d == -1 else s + 1
-                if (crossing_wall(not h, node, far) or rowc.get(s + d, {}).get("cls") == "wall") and \
-                        any(p["f"].get("text", 0) >= g.get("hidden_wall_min_text", 0.3) for p in path):
-                    if best is None or len(path) < len(best):
-                        best = list(path)
-                    break
-                s += d
-        return best
-
     solid = ("wall", "wall_fit")
     # pass 1: fittings between solid walls; pass 2: also fittings that end on another fitting
     # counted as wall in pass 1 (e.g. a storage front ending on a sliding-door pocket)
@@ -658,35 +611,10 @@ def classify(edges, cfg):
                     e_ = hidden_end(h, ln, steps[j] + 1)
                     right_ok = e_ is not None
                     hid += [e_] if e_ else []
-                # はっきり読めた建具の端が壁につながらない時は、建具の方から仕切り壁を推測する（user 11/18 の 96：
-                # プラン1 2F 洋室(B)のクローゼット。仕切り壁に「15823」の字が乗って壁と読めず、折戸が消えた）
-                inferred = []
-                run_ = [row[t] for t in steps[i:j + 1]]
-                clear_run = (g.get("infer_end_wall", False) and len(run_) >= 2
-                             and sum(r_["f"]["fit"] for r_ in run_) / len(run_) >= g.get("infer_end_min_fit", 0.8))
-                if clear_run and not left_ok:
-                    p_ = infer_end_wall(h, ln, steps[i])
-                    left_ok = p_ is not None
-                    inferred += p_ or []
-                if clear_run and not right_ok:
-                    p_ = infer_end_wall(h, ln, steps[j] + 1)
-                    right_ok = p_ is not None
-                    inferred += p_ or []
-                hid += inferred
-                # 推測しても壁が見つからない時：はっきり読めた建具は、片方の端が壁につながっていれば建具だけ描く
-                # （user 11/19 の 96：仕切り壁の推測は誤りを生んだので、建具だけでよい）
-                one_end = bool(g.get("clear_fit_one_end", False) and len(run_) >= 2
-                               and sum(r_["f"]["fit"] for r_ in run_) / len(run_) >= g.get("infer_end_min_fit", 0.8)
-                               and (left_ok or right_ok))
-                ok = (left_ok and right_ok or one_end) and j - i + 1 <= maxrun
-                if ok:
-                    for e_ in inferred:
-                        e_["inferred"] = True
+                ok = left_ok and right_ok and j - i + 1 <= maxrun
                 if ok:
                     for e_ in hid:
                         e_["cls"], e_["ext"], e_["completed"] = "wall_fit", False, True
-                    for e_ in inferred:
-                        e_["cls"] = "wall"  # 推測した仕切り壁は、建具でなく壁
                 ext = bool(left and left["cls"] == "wall" and left["ext"] and right and right["cls"] == "wall"
                            and right["ext"])
                 for t in steps[i:j + 1]:

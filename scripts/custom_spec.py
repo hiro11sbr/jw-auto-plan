@@ -337,40 +337,73 @@ def _attr(color=1, style=1):
 
 
 def _shape(word, W, off, added, board=65.0):
-    """局所の mm（x＝左の柱芯から壁に沿って、y＝壁芯から。+y が外／扉の開く側）で線と円弧を返す。"""
+    """局所の mm（x＝左の柱芯から壁に沿って、y＝壁芯から。+y が外／扉の開く側）で線と円弧を返す。
+    汎用の形は、自分で決めた寸法（枠の見付け・戸の厚み・面取り・ガラスの間隔など）で描く。メーカーの図面の線は使わない。
+    寸法は、この関数の中の数字（JW・LT・ST・GL・面取り c など）。1/50 で使える細かさ（枠・戸・障子・丁番・引き手・ガラス）を持つ。"""
     L, A = [], []
     line = lambda a, b: L.append((a, b))  # noqa: E731
+
+    def circ(cx, cy, r):  # 円（ezjww は 360° の円弧を持てないので、半円 2 つ）
+        A.append(((cx, cy), r, 0.0, 180.0)); A.append(((cx, cy), r, 180.0, 180.0))
 
     def rect(x0, y0, x1, y1):
         line((x0, y0), (x1, y0)); line((x1, y0), (x1, y1)); line((x1, y1), (x0, y1)); line((x0, y1), (x0, y0))
 
+    def crect(x0, y0, x1, y1, c=3.0):  # 面取り付きの四角（四隅を c だけ落とす）
+        if x1 - x0 < 4 * c or y1 - y0 < 4 * c:
+            rect(x0, y0, x1, y1); return
+        p = [(x0 + c, y0), (x1 - c, y0), (x1, y0 + c), (x1, y1 - c), (x1 - c, y1), (x0 + c, y1), (x0, y1 - c), (x0, y0 + c)]
+        for k in range(8):
+            line(p[k], p[(k + 1) % 8])
+
     x0, x1 = off, off + W
     if word.endswith("窓"):
         a, b = added - 65.0, added + 65.0  # 枠の厚み130の真ん中＝付加断熱の外面
-        rect(x0, a, x1, b)
-        line((x0 + 25, a), (x0 + 25, b)); line((x1 - 25, a), (x1 - 25, b))
-        g0, g1 = x0 + 25, x1 - 25
+        crect(x0, a, x1, b, 4.5)  # 外枠
+        JX, ST, GL = 31, 53, 8.5  # 枠の縦材の見付け、障子の縦框の見付け、複層ガラスの片側の間隔
+        line((x0 + JX, a), (x0 + JX, b)); line((x1 - JX, a), (x1 - JX, b))
+        g0, g1 = x0 + JX, x1 - JX
+        line((g0, a + 31), (g1, a + 31)); line((g0, b - 31), (g1, b - 31))  # 枠の見込み（内側の段）
+        c = added
+
+        def glass(p0, p1, y):  # 複層ガラス（2 本線）
+            line((p0, y - GL), (p1, y - GL)); line((p0, y + GL), (p1, y + GL))
+
+        def open_sash(hx, hy, ln, thick):  # 外へ 30° 開いた障子（板の厚み thick）
+            ca, sa = math.cos(math.radians(30)), math.sin(math.radians(30))
+            ex, ey = hx - ln * ca, hy + ln * sa
+            line((hx, hy), (ex, ey)); line((hx, hy + thick), (ex, ey + thick)); line((ex, ey), (ex, ey + thick))
+
         if word == "引違い窓":
-            m = (x0 + x1) / 2
-            line((g0, added - 12), (m + 20, added - 12)); line((m - 20, added + 12), (g1, added + 12))
+            m, ov = (x0 + x1) / 2, 26  # ov：召し合わせの重なり（片側）
+            crect(g0, c - 35, m + ov, c - 6, 3); crect(m - ov, c + 6, g1, c + 35, 3)  # 障子 2 枚（外と内にずらして重ねる）
+            line((g0 + ST, c - 35), (g0 + ST, c - 6)); line((m + ov - ST, c - 35), (m + ov - ST, c - 6))  # 縦框
+            line((m - ov + ST, c + 6), (m - ov + ST, c + 35)); line((g1 - ST, c + 6), (g1 - ST, c + 35))
+            glass(g0 + ST, m + ov - ST, c - 20.5); glass(m - ov + ST, g1 - ST, c + 20.5)
+            line((m - ov, c - 6), (m - ov, c + 6)); line((m + ov, c - 6), (m + ov, c + 6))  # 召し合わせ
         elif word == "縦すべり+FIX窓":
             m = x0 + round(W * 0.4)
-            line((m, a), (m, b))
-            line((g0, added), (m, added)); line((m, added), (g1, added))
-            ln = (m - g0) / 2  # 開いた障子（外へ30°）
-            line((m, added), (m - ln * math.cos(math.radians(30)), added + ln * math.sin(math.radians(30))))
-        else:
-            line((g0, added), (g1, added))
-            if word == "縦すべり窓":
-                ln = (g1 - g0) / 2
-                line((g1, added), (g1 - ln * math.cos(math.radians(30)), added + ln * math.sin(math.radians(30))))
-            elif word == "横すべり窓":
-                line((g0, b), (g1, b + 60))
+            line((m, a), (m, b)); line((m - 24, a + 31), (m - 24, b - 31)); line((m + 24, a + 31), (m + 24, b - 31))  # 方立
+            crect(g0, c - 16, m - 24, c + 16, 3); glass(g0 + ST, m - 24 - ST, c)
+            line((g0 + ST, c - 16), (g0 + ST, c + 16)); line((m - 24 - ST, c - 16), (m - 24 - ST, c + 16))  # 縦框
+            glass(m + 24, g1, c)  # FIX（ガラスだけ）
+            open_sash(m - 24, c + 16, (m - 24 - g0) * 0.5, 31)
+        elif word == "縦すべり窓":
+            crect(g0, c - 16, g1, c + 16, 3); glass(g0 + ST, g1 - ST, c)
+            line((g0 + ST, c - 16), (g0 + ST, c + 16)); line((g1 - ST, c - 16), (g1 - ST, c + 16))  # 縦框
+            open_sash(g1, c + 16, (g1 - g0) / 2, 31)
+        elif word == "横すべり窓":
+            crect(g0, c - 16, g1, c + 16, 3); glass(g0 + ST, g1 - ST, c)
+            line((g0 + ST, c - 16), (g0 + ST, c + 16)); line((g1 - ST, c - 16), (g1 - ST, c + 16))  # 縦框
+            line((g0, b), (g1, b + 52))  # 外へ開く（上辺が出る）
+        else:  # FIX 窓：ガラスと押縁
+            crect(g0, c - 13, g1, c + 13, 2.5); glass(g0 + 20, g1 - 20, c)
+            rect(g0 + 8, c - 9, g1 - 8, c + 9)  # 押縁
         return L, A
     if word in ("玄関片開き", "玄関親子"):
         a, b = added - 65.0, added + 65.0
-        rect(x0, a, x1, b)
-        j0, j1 = x0 + 111, x1 - 111  # 枠の内側
+        crect(x0, a, x1, b, 4.5)
+        j0, j1 = x0 + 108, x1 - 108  # 枠の内側
         line((j0, a), (j0, b)); line((j1, a), (j1, b))
         if word == "玄関片開き":
             r = j1 - j0
@@ -385,53 +418,105 @@ def _shape(word, W, off, added, board=65.0):
         return L, A
     h = board + 12.5  # 建具枠：ボード面から12.5ずつ出す（ボード12.5なら155）
     lo = -board if word in ("折戸", "両開き") else -h  # 収納建具は開かない側をボード面にそろえる
+    JW, LT, SG = 38, 28, 10  # 枠の見付け、戸の厚み、戸当たりの出
+    ly = h - 14  # 閉じた戸の外面
+
+    def stops():  # 戸当たり
+        rect(x0 + JW, h - 33, x0 + JW + SG, ly); rect(x1 - JW - SG, h - 33, x1 - JW, ly)
+
     if word == "片開き":
-        rect(x0, lo, x0 + 30, h); rect(x1 - 30, lo, x1, h)
-        r = W - 60
-        hx = x0 + 30
-        line((hx, h), (hx, h + r)); line((hx + 35, h), (hx + 35, h + r)); line((hx, h + r), (hx + 35, h + r))
+        crect(x0, lo, x0 + JW, h, 4); crect(x1 - JW, lo, x1, h, 4)
+        stops()
+        crect(x0 + JW + SG, ly - LT, x1 - JW - SG, ly, 2.5)  # 閉じた戸（枠の中）
+        circ(x0 + JW + SG + 9, ly - LT / 2, 6)  # 丁番
+        r = W - 2 * JW
+        hx = x0 + JW
+        line((hx, h), (hx, h + r)); line((hx + 28, h), (hx + 28, h + r)); line((hx, h + r), (hx + 28, h + r))
         A.append(((hx, h), r, 0.0, 90.0))
     elif word == "両開き":
-        rect(x0, lo, x0 + 30, h); rect(x1 - 30, lo, x1, h)
-        r = (W - 60) / 2
-        line((x0 + 30, h), (x0 + 30, h + r)); A.append(((x0 + 30, h), r, 0.0, 90.0))
-        line((x1 - 30, h), (x1 - 30, h + r)); A.append(((x1 - 30, h), r, 90.0, 90.0))
-        line((x0 + 30 + r, lo), (x0 + 30 + r, h))
+        crect(x0, lo, x0 + JW, h, 4); crect(x1 - JW, lo, x1, h, 4)
+        stops()
+        mid_ = (x0 + x1) / 2
+        crect(x0 + JW + SG, ly - LT, mid_ - 1.5, ly, 2.5); crect(mid_ + 1.5, ly - LT, x1 - JW - SG, ly, 2.5)  # 閉じた戸 2 枚
+        circ(x0 + JW + SG + 9, ly - LT / 2, 6); circ(x1 - JW - SG - 9, ly - LT / 2, 6)  # 丁番
+        r = (W - 2 * JW) / 2
+        line((x0 + JW, h), (x0 + JW, h + r)); A.append(((x0 + JW, h), r, 0.0, 90.0))
+        line((x1 - JW, h), (x1 - JW, h + r)); A.append(((x1 - JW, h), r, 90.0, 90.0))
+        line((x0 + JW + r, lo), (x0 + JW + r, h))
     elif word == "折戸":
-        from_cfg_pairs = 1 if W < 910 else 2
-        rect(x0, lo, x0 + 30, h); rect(x1 - 30, lo, x1, h)
-        span = (W - 60) / (2 * from_cfg_pairs)  # 1組（2枚）の幅
-        starts = [x0 + 30] if from_cfg_pairs == 1 else [x0 + 30, x1 - 30 - span]
+        pairs = 1 if W < 910 else 2
+        crect(x0, lo, x0 + JW, h, 4); crect(x1 - JW, lo, x1, h, 4)
+        span = (W - 2 * JW) / (2 * pairs)  # 1組（2枚）の幅
+        starts = [x0 + JW] if pairs == 1 else [x0 + JW, x1 - JW - span]
         for s_ in starts:
             p = span / 2
-            peak = (s_ + p * math.cos(math.radians(60)), h + p * math.sin(math.radians(60)))
-            line((s_, h), peak); line(peak, (s_ + 2 * p * math.cos(math.radians(60)), h))
-        line((x0 + 30, h), (x1 - 30, h))
+            peak = (s_ + p * math.cos(math.radians(56)), h + p * math.sin(math.radians(56)))
+            line((s_, h), peak); line(peak, (s_ + 2 * p * math.cos(math.radians(56)), h))
+        line((x0 + JW, h), (x1 - JW, h)); line((x0 + JW, h - 22), (x1 - JW, h - 22))  # 閉じた折戸の厚み
+        line((x0 + JW, h), (x0 + JW, h - 22)); line((x1 - JW, h), (x1 - JW, h - 22))
     elif word == "片引戸":
         m = x0 + W / 2  # 中方立（ここから右が戸袋）
-        rect(x0, -h, x0 + 30, h); rect(m - 15, -h, m + 15, h); rect(x1 - 30, -h, x1, h)
-        line((x0 + 30, 20), (m + 40, 20)); line((x0 + 30, 50), (m + 40, 50))
-        line((m + 15, -20), (x1 - 30, -20))  # 戸袋の中の線
+        crect(x0, -h, x0 + JW, h, 4); crect(m - 17, -h, m + 17, h, 4); crect(x1 - JW, -h, x1, h, 4)
+        line((x0 + JW, 22), (m + 40, 22)); line((x0 + JW, 50), (m + 40, 50))
+        line((m + 40, 22), (m + 40, 50)); line((x0 + JW, 22), (x0 + JW, 50))  # 戸の小口
+        crect(m + 17, 26, m + 33, 46, 2)  # 引き手
+        line((m + 17, -22), (x1 - JW, -22))  # 戸袋の中の線
     elif word == "2枚連動片引戸":
         # 2枚が1つの戸袋に重なって引き込む：開口は全体の 2/3、戸袋は 1/3（中方立から右）
         m = x0 + W * 2 / 3
-        rect(x0, -h, x0 + 30, h); rect(m - 15, -h, m + 15, h); rect(x1 - 30, -h, x1, h)
-        half_ = (m - 15 - (x0 + 30)) / 2
-        line((x0 + 30, 20), (x0 + 30 + half_ + 40, 20)); line((x0 + 30, 50), (x0 + 30 + half_ + 40, 50))  # 1枚目
-        line((x0 + 30 + half_, -10), (m + 40, -10)); line((x0 + 30 + half_, -40), (m + 40, -40))  # 2枚目
-        line((m + 15, -60), (x1 - 30, -60))  # 戸袋の中の線
+        crect(x0, -h, x0 + JW, h, 4); crect(m - 17, -h, m + 17, h, 4); crect(x1 - JW, -h, x1, h, 4)
+        half_ = (m - 17 - (x0 + JW)) / 2
+        line((x0 + JW, 22), (x0 + JW + half_ + 40, 22)); line((x0 + JW, 50), (x0 + JW + half_ + 40, 50))  # 1枚目
+        line((x0 + JW + half_, -12), (m + 40, -12)); line((x0 + JW + half_, -40), (m + 40, -40))  # 2枚目
+        line((m + 17, -58), (x1 - JW, -58))  # 戸袋の中の線
     elif word == "アウトセット片引戸":
         # 壁を削らず、壁の表面（-y の面）に付ける引戸。開口は枠の外から外
         j0, j1 = 65.0, 65.0 + W / 2 - 10  # 枠の外＝石膏ボード面（W1580 なら 65〜845＝910の柱間）
-        rect(j0, -65, j0 + 24, h); rect(j1 - 24, -65, j1, h)
-        rect(j0, -125, W + 87, -78)  # 上レール（戸が走る範囲）
-        line((j0 + 24, -101), (j1 + 30, -101))  # 戸
+        crect(j0, -65, j0 + 24, h, 3); crect(j1 - 24, -65, j1, h, 3)
+        crect(j0, -125, W + 87, -78, 3)  # 上レール（戸が走る範囲）
+        line((j0 + 24, -99), (j1 + 30, -99))  # 戸
     elif word == "引違い戸":
-        rect(x0, -h, x0 + 30, h); rect(x1 - 30, -h, x1, h)
+        crect(x0, -h, x0 + JW, h, 3.5); crect(x1 - JW, -h, x1, h, 3.5)
         m = (x0 + x1) / 2
-        line((x0 + 30, -15), (m + 20, -15)); line((x0 + 30, -45), (m + 20, -45))
-        line((m - 20, 15), (x1 - 30, 15)); line((m - 20, 45), (x1 - 30, 45))
+        line((x0 + JW, -17), (m + 20, -17)); line((x0 + JW, -44), (m + 20, -44))
+        line((m - 20, 17), (x1 - JW, 17)); line((m - 20, 44), (x1 - JW, 44))
+        line((x0 + JW, -17), (x0 + JW, -44)); line((m + 20, -17), (m + 20, -44))  # 戸の小口
+        line((m - 20, 17), (m - 20, 44)); line((x1 - JW, 17), (x1 - JW, 44))
+        crect(m + 5, -41, m + 19, -20, 2); crect(m - 19, 20, m - 5, 41, 2)  # 引き手
     return L, A
+
+
+_DERIVED = {}
+
+
+def derived_parts():
+    """05_設定/汎用部品の線.json（汎用の部品の線。なければ空）"""
+    if not _DERIVED:
+        p = SETTINGS / "汎用部品の線.json"
+        try:
+            _DERIVED.update(json.loads(p.read_text(encoding="utf-8")))
+        except (OSError, ValueError):
+            _DERIVED["parts"] = {}
+    return _DERIVED
+
+
+def part_shape(word, W, off, added, board):
+    """汎用部品の線（汎用部品の線.json）があればそれ（窓・玄関ドアは枠の中心を added に置く）。なければ、コードで描く形（_shape）"""
+    d = derived_parts()
+    part = (d.get("parts") or {}).get(f"{word}_{W}")
+    if part and abs(board - float(d.get("board", 65.0))) < 0.01:
+        dy = added if part.get("centered") else 0.0
+        lines = [((s_[0], s_[1] + dy), (s_[2], s_[3] + dy)) for s_ in part["lines"]]
+        arcs = [((a[0], a[1] + dy), a[2], a[3], a[4]) for a in part["arcs"]]
+        # 360° の円は、半円 2 つにする（ezjww は 360° の円弧を持てない）
+        out = []
+        for c, r, a0, da in arcs:
+            if da >= 359.9:
+                out += [(c, r, a0, 180.0), (c, r, a0 + 180.0, 180.0)]
+            else:
+                out.append((c, r, a0, da))
+        return lines, out
+    return _shape(word, W, off, added, board)
 
 
 def build_generic(out_dir, off, col_mm=105.0):
@@ -448,7 +533,7 @@ def build_generic(out_dir, off, col_mm=105.0):
         x = -180.0
         for W in widths:
             o = std_offset(word, W)
-            lines, arcs = _shape(word, W, o, added, off["board_face_inside"])
+            lines, arcs = part_shape(word, W, o, added, off["board_face_inside"])
             ents = [{"type": "LINE", "base": _attr(), "start_x": a[0] / S, "start_y": a[1] / S,
                      "end_x": b[0] / S, "end_y": b[1] / S} for a, b in lines]
             ents += [{"type": "ARC", "base": _attr(), "center_x": c[0] / S, "center_y": c[1] / S, "radius": r / S,

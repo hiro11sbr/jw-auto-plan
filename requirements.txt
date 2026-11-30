@@ -3,5 +3,8 @@ opencv-python
 numpy
 shapely>=2.0
 Pillow
-pymupdf
+pypdfium2
+pypdf
+reportlab
+pywebview
 rapidocr_onnxruntime

@@ -1,4 +1,4 @@
-"""図面づくりの画面（ブラウザで開く）。「図面を作る.bat」をダブルクリックで起動。
+"""図面づくりの画面（ブラウザで開く）。「JW AUTO DRAW.bat」（または「JW AUTO DRAW（窓なし）.vbs」）をダブルクリックで起動。起動するとロゴが描かれてから操作の画面になる。
 
 1. 仕様を選ぶ（05_設定/仕様/*.json → 05_設定/現在の仕様.txt に書く）
 2. 入力図（PDF）をドラッグ＆ドロップ（01_入力 に保存し、図の画像を取り出す。1F・2F の画像は自動で選び、クリックで変えられる）
@@ -65,13 +65,15 @@ def guess(imgs):
 
 IMG_EXT = (".png", ".jpg", ".jpeg")
 _IMG2PDF = r"""
-import sys, pymupdf as fitz
+import sys
+from PIL import Image
+from reportlab.pdfgen import canvas
 src, dst = sys.argv[1], sys.argv[2]
-pix = fitz.Pixmap(src)
-doc = fitz.open(); pg = doc.new_page(width=pix.width, height=pix.height)
-pg.insert_image(pg.rect, filename=src)
-doc.save(dst)
-print(pix.width, pix.height)
+w, h = Image.open(src).size
+c = canvas.Canvas(dst, pagesize=(w, h))   # 1 ページ＝画像の大きさ（1 画素＝1pt）。PNG はそのまま（劣化なし）、JPG は元のデータのまま入る
+c.drawImage(src, 0, 0, width=w, height=h)
+c.showPage(); c.save()
+print(w, h)
 """
 
 
@@ -408,6 +410,14 @@ def run_job(pdf_name, imgs, spec):
         out = ROOT / "02_出力" / name if name else ROOT / "02_出力"
         mid = ROOT / "work" / "中間データ" / name if name else ROOT / "work" / "中間データ"
         res = {"out": str(out), "floors": []}
+        # .jww の横に plan.json（plan-interchange、stage "detected"）も出す。1/100 の編集画面・3D 用。
+        # 切り替え：05_設定/plan_json_出力.txt に ON か OFF（ファイルがなければ ON。11/23）
+        sw = ROOT / "05_設定" / "plan_json_出力.txt"
+        if not sw.exists() or sw.read_text(encoding="utf-8-sig").strip().upper() != "OFF":
+            r = subprocess.run([str(PY), "-3.13", "-I", str(HERE / "reading_to_plan.py"), str(mid), str(out / "plan.json"),
+                                f"--title={name or 'プラン1'}", "--floors=" + ",".join(floors)],
+                               capture_output=True, env=dict(os.environ, PYTHONUTF8="1"))
+            say("plan.json（1/100 の編集画面・3D 用）を出しました" if r.returncode == 0 else "plan.json を出せませんでした")
         say("機械検査をしています")
         for fl in floors:
             jww, meta = out / f"{fl}.jww", mid / f"{fl}_meta.json"

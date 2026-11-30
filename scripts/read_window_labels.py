@@ -64,6 +64,80 @@ def parse(text):
     return (m.group(1), m.group(2)) if 25 <= w <= 260 and 3 <= h <= 23 else None
 
 
+# ---- 記号が赤字でない・書式がちがう図面（A's など）への対応（11/25）。赤字の読み取りで読めなかった窓にだけ使う ----
+# 書式は 3 つ。どれも、読めなければ何もしない（エラーにしない）
+#   1) 呼称：16020H・06011T（今までの書式）
+#   2) 種類の言葉＋呼称：FIX11922・引違16520・縦辷り出し06011・横辷り出し07405（5 桁、FIX074043 のような 6 桁も）
+#   3) mm：W1650・W=1650 H=1170・1650×1170（幅 250〜2600mm のとき。呼称はなし）
+WORD_LETTERS = [(r"FIX", "F"), (r"引[違達]い?", "H"), (r"縦[辷滑スすべベ]+り?出?し?", "T"), (r"横[辷滑スすべベ]+り?出?し?", "Y")]
+WORD_RE = "|".join(w for w, _l in WORD_LETTERS)
+
+
+def letters_of_word(w):
+    for pat, letters in WORD_LETTERS:
+        if re.fullmatch(pat, w):
+            return letters
+    return ""
+
+
+def parse_any(text):
+    """文字 → {digits, letters, width_mm, source}。読めなければ None（例外は出さない）"""
+    try:
+        t = unicodedata.normalize("NFKC", text).replace(" ", "").replace("　", "").upper()
+        for a, b in FIX_TEXT:
+            if a in ("O", "D", "I", "L", "P"):
+                continue   # 種類の言葉（FIX・引違…）を壊す置き換えは、ここでは使わない
+            t = t.replace(a, b)
+        m = parse(text)
+        if m:
+            return {"digits": m[0], "letters": m[1], "width_mm": frame_width(m[0]), "source": "code"}
+        m = re.search(r"(" + WORD_RE + r")(\d{5,6})", t)
+        if m:
+            w, h = int(m.group(2)[:3]), int(m.group(2)[3:5]) if len(m.group(2)) == 5 else 0
+            if 25 <= w <= 260:
+                return {"digits": m.group(2)[:5], "letters": letters_of_word(m.group(1)), "width_mm": frame_width(m.group(2)), "source": "word"}
+        m = re.search(r"W[=:]?(\d{3,4})(?:[×X*]H?[=:]?(\d{3,4}))?", t) or re.search(r"(\d{3,4})[×X*](\d{3,4})", t)
+        if m:
+            wmm = int(m.group(1))
+            if 250 <= wmm <= 2600:
+                mw = re.search(r"(" + WORD_RE + ")", t)
+                return {"digits": "", "letters": letters_of_word(mw.group(1)) if mw else "", "width_mm": wmm, "source": "mm"}
+    except Exception:
+        return None
+    return None
+
+
+def read_other_labels(bgr, wins):
+    """赤字の読み取りで記号が読めなかった窓の両側の文字を、色を問わず読む（A's など）。
+    返り値 [(中心 x, 中心 y, 読んだ結果 dict, 生の文字)]。OCR が使えない・読めない時は空（例外は出さない）"""
+    out = []
+    try:
+        H, W = bgr.shape[:2]
+        for _i, o in wins:
+            p0, p1, c = o["px"]
+            c = int(round(c))
+            for side in (-1, 1):
+                if o["horizontal"]:
+                    x0, x1 = p0 - 90, p1 + 90
+                    y0, y1 = (c - 95, c - 6) if side < 0 else (c + 6, c + 95)
+                else:
+                    y0, y1 = p0 - 90, p1 + 90
+                    x0, x1 = (c - 155, c - 6) if side < 0 else (c + 6, c + 155)
+                x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
+                if x1 - x0 < 20 or y1 - y0 < 10:
+                    continue
+                crop = bgr[y0:y1, x0:x1]
+                for sc in (3, 4):
+                    for ln in ocr(crop, sc):
+                        r = parse_any(ln["text"])
+                        if r:
+                            bx0, by0, bx1, by1 = ln["box"]
+                            out.append(((bx0 + bx1) / 2 + x0, (by0 + by1) / 2 + y0, r, ln["text"]))
+    except Exception:
+        return out
+    return out
+
+
 def text_lines(bgr):
     """Boxes (x0, y0, x1, y1) of lines of red lettering."""
     b, g, r = [bgr[..., i].astype(int) for i in range(3)]
@@ -153,10 +227,32 @@ def main():
                     "type": TYPES[cd["letters"]], "width_mm": frame_width(cd["digits"])}
         ops[i]["label"] = found[i]
         used.add(k)
+    # 赤字で読めなかった窓だけ、色を問わず読み直す（呼称・種類の言葉＋呼称・mm の 3 書式）。読めなくても何もしない
+    todo = [(i, o) for i, o in wins if i not in found]
+    if todo and not os.environ.get("WL_NO_OTHER"):
+        extra = read_other_labels(bgr, todo)
+        pairs2 = []
+        for i, o in todo:
+            p0, p1, c = o["px"]
+            mx, my = ((p0 + p1) / 2, c) if o["horizontal"] else (c, (p0 + p1) / 2)
+            for k, (x, y, r, raw) in enumerate(extra):
+                d = float(np.hypot(x - mx, y - my))
+                if d <= MAX_DIST:
+                    pairs2.append((d, i, k))
+        used2 = set()
+        for d, i, k in sorted(pairs2):
+            if i in found or k in used2:
+                continue
+            x, y, r, raw = extra[k]
+            letters = r["letters"]
+            found[i] = {"raw": raw, "code": (r["digits"] + letters) if r["digits"] else "", "letters": letters,
+                        "type": TYPES.get(letters, "窓"), "width_mm": r["width_mm"], "source": r["source"]}
+            ops[i]["label"] = found[i]
+            used2.add(k)
     for i, o in wins:
         lab = found.get(i)
         print(i, "横" if o["horizontal"] else "縦", round(o["width_mm"]),
-              f'{lab["code"]} {lab["type"]}' if lab else "読めず")
+              (f'{lab["code"] or str(lab["width_mm"]) + "mm"} {lab["type"]}' if lab else "読めず"))
     json.dump(found, open(prefix + "_窓の記号.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(ops, open(ops_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 

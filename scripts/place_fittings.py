@@ -42,6 +42,7 @@ PART_FOR_KIND = {
 # two-part split is only the fallback when no 連窓 part fits
 PART_FOR_LETTERS = {"H": ("引違い窓",), "T": ("縦すべり窓",), "F": ("FIX窓",), "TF": ("縦すべり窓", "FIX窓"),
                     "Y": ("横すべり窓",), "TY": ("横すべり窓", "FIX窓")}
+LETTERS_OF_WINDOW = {"引違い窓": "H", "縦すべり窓": "T", "FIX窓": "F", "縦すべり+FIX": "TF", "横すべり窓": "Y", "横すべり+FIX": "TY"}
 WORDS = ("片開き", "片引戸", "引違い戸", "両開き", "折戸", "UBドア", "引違い窓", "縦すべり窓", "FIX窓", "横すべり窓",
          "縦すべり+FIX窓", "玄関片開き", "玄関親子", "アウトセット片引戸")
 WINDOWS = {"引違い窓", "縦すべり窓", "FIX窓", "横すべり窓", "縦すべり+FIX窓"}
@@ -155,6 +156,9 @@ def snap(v, step):
 def parts_for(o, lib, bay=None, small_door=None):
     """Parts for one opening: one part, or two for a TF window. Only parts that fit the bay."""
     lab = o.get("label")
+    if o["kind"] == "window" and lab and not lab.get("letters") and lab.get("width_mm") and o.get("window_type") in LETTERS_OF_WINDOW:
+        # mm だけで書かれた記号（呼称なし・種類なし）：種類は読み取った窓の種類から、幅は書かれた mm から（11/25）
+        lab = {**lab, "letters": LETTERS_OF_WINDOW[o["window_type"]]}
     if o["kind"] == "window" and not lab and o.get("window_type") in ("縦すべり+FIX", "横すべり+FIX"):
         # no printed code, but the drawing shows a fan / dashed box over part of the window:
         # a TF / TY 連窓
@@ -401,5 +405,5 @@ def plan(openings, lib, cfg, mapper, outside=None, larger_side=None, perp_at=Non
                         "end_gap_mm": round(end_gap),
                         "sx": d, "sy": sy, "horizontal": h, "line": line, "span": span,
                         "width": w, "outward": s_out, "inner_mm": inner,
-                        "label": (o.get("label") or {}).get("code"), "hinge_known": hinge_low is not None})
+                        "label": (o.get("label") or {}).get("code"), "sill_mm": o.get("sill_mm"), "hinge_known": hinge_low is not None})
     return out, skipped

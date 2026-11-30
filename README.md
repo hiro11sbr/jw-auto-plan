@@ -11,8 +11,8 @@ Claude（Anthropic の AI）と対話しながら作ったものです。
 ## 画面で使う（ブラウザ）
 コマンドを打たなくても、画面（ブラウザ）から図面を作れます。
 
-1. `pip install -r requirements.txt` を済ませる（Python 3.13・Windows）
-2. 画面を起動する。`図面を作る.bat` をダブルクリックする（黒い窓を閉じると終わります）。黒い窓を出したくない時は、`図面を作る（窓なし）.vbs` をダブルクリックする（ブラウザの画面を閉じて約2分たつと、自動で終わります）。コマンドで起動する場合は、次のとおりです（ブラウザが開きます）
+1. Python 3.13 を入れる（Windows）。必要な部品（requirements.txt）は、初回の起動で自動で入ります（インターネットが必要）
+2. 画面を起動する。`Jw-AUTO DRAW.bat` をダブルクリックする（専用の窓が開きます。黒い窓を閉じると終わります）。黒い窓を出したくない時は、`Jw-AUTO DRAW（窓なし）.vbs` をダブルクリックする（窓を閉じると、自動で終わります）。コマンドで起動する場合は、次のとおりです（ブラウザが開きます）
    ```
    python scripts\app.py
    ```
@@ -45,7 +45,7 @@ Claude（Anthropic の AI）と対話しながら作ったものです。
 ## 必要なもの
 - Windows（部屋名・窓の記号の読み取りに Windows の文字読み取り機能を使います）
 - Python 3.13
-- `pip install -r requirements.txt`
+- 必要な部品は `requirements.txt`（初回の起動で自動で入ります。手で入れる時：`pip install -r requirements.txt`）
 - 建具の部品集（.jww）：メーカーの CAD データから各自で用意してください（このリポジトリには入っていません）。置き場所は `03_建具部品\`、一覧は `scripts\build_parts_library.py` を参照
 
 ## 使い方

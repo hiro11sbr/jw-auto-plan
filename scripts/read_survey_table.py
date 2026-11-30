@@ -43,9 +43,9 @@ def render(path, page, dpi=350):
     path = Path(path)
     if path.suffix.lower() != ".pdf":
         return path
-    import pymupdf
+    import pypdfium2 as pdfium   # PyMuPDF（AGPL）は使わない（11/25）。pypdfium2 は BSD/Apache
     tmp = tempfile.mktemp(suffix=".png")
-    pymupdf.open(str(path))[page].get_pixmap(dpi=dpi).save(tmp)
+    pdfium.PdfDocument(str(path))[page].render(scale=dpi / 72).to_pil().convert("RGB").save(tmp)
     return tmp
 
 
@@ -113,21 +113,23 @@ def main():
                 allw.append(dict(text=w["text"], x=w["x"] * k, y=w["y"] * k, w=w["w"] * k, h=w["h"] * k))
     # 小さく区切って拡大して読み直す（全体では読み落とす行がある）。区切りの境目で切れないよう少し重ねる
     if Path(src).suffix.lower() == ".pdf":
-        import pymupdf
-        pg = pymupdf.open(str(src))[page]
-        H, W = pg.rect.height, pg.rect.width
+        import pypdfium2 as pdfium
+        pg = pdfium.PdfDocument(str(src))[page]
+        W, H = pg.get_size()
+        full = pg.render(scale=432 / 72).to_pil().convert("RGB")   # 1 回だけ描いて、PIL で切り出す（pt × 6 ＝ 画素）
+        sc = 432 / 72
         y0 = 0.0
         while y0 < H:
             # 幅の広いままだと数字の縦の列を縦書きの文字として読むことがあるので、幅も細かく区切る
             x0 = 0.0
             while x0 < W:
-                clip = pymupdf.Rect(x0, max(0, y0 - 15), min(W, x0 + 280), min(H, y0 + 95))
+                cx0, cy0, cx1, cy1 = x0, max(0, y0 - 15), min(W, x0 + 280), min(H, y0 + 95)
                 tmp = tempfile.mktemp(suffix=".png")
-                pg.get_pixmap(dpi=432, clip=clip).save(tmp)
+                full.crop((int(cx0 * sc), int(cy0 * sc), int(cx1 * sc), int(cy1 * sc))).save(tmp)
                 k = 72.0 / 432
                 for n in parse_numbers(ocr_words(tmp), 432 / 250):
                     if n["dec"] == 3 and n["ints"] >= 4:
-                        obs.append((clip.y0 + n["y"] * k, clip.x0 + n["x"] * k, n["v"]))
+                        obs.append((cy0 + n["y"] * k, cx0 + n["x"] * k, n["v"]))
                 os.remove(tmp)
                 x0 += 200
             y0 += 80
