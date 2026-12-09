@@ -1,0 +1,756 @@
+{
+ "_comment": "建具部品集の元情報。メーカーが変わっても、ここに行を足して build_parts_library.py を実行するだけで部品集を作り直せる。bbox は姿図・断面図シート上の平面部品の範囲（用紙mm, x0,y0,x1,y1）。枠はノンケーシングを使う（ケーシング付は使わない）。 引違い窓はW1500以上だけ使う（2026-10-22 指示）。窓はアングル無仕様（姿図はアングル付と共通）。",
+ "sheet_scale": 50,
+ "parts": [
+  {
+   "maker": "LIXIL",
+   "series": "ラシッサ",
+   "kind": "片開き",
+   "op": "swing",
+   "width": 778,
+   "note": "標準ドア ノンケーシング",
+   "file": "LIXIL/LILAD009.jww",
+   "bbox": [
+    -158.6,
+    -166.3,
+    -141.8,
+    -162.0
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "ラシッサ",
+   "kind": "片開き",
+   "op": "swing",
+   "width": 648,
+   "note": "トイレドア ノンケーシング（小さめの開口に使う）",
+   "file": "LIXIL/LILAD010.jww",
+   "bbox": [
+    -158.6,
+    -166.3,
+    -144.4,
+    -162.0
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "ラシッサ",
+   "kind": "片引戸",
+   "op": "sliding",
+   "width": 1644,
+   "note": "Vレール 片引戸 標準タイプ ノンケーシング 引込み部含む",
+   "file": "LIXIL/LILAH001.jww",
+   "bbox": [
+    -176.0,
+    -166.3,
+    -141.8,
+    -162.0
+   ],
+   "base_shift_mm": 1.12
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "引違い窓",
+   "op": "window",
+   "width": 1540,
+   "note": "樹脂窓 半外付 アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE001.jww",
+   "bbox": [
+    78.66,
+    -90.28,
+    95.16,
+    -88.29
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "引違い窓",
+   "op": "window",
+   "width": 1640,
+   "note": "樹脂窓 半外付 アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE001.jww",
+   "bbox": [
+    105.16,
+    -90.28,
+    122.66,
+    -88.29
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "引違い窓",
+   "op": "window",
+   "width": 1690,
+   "note": "樹脂窓 半外付 アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE055.jww",
+   "bbox": [
+    -186.1,
+    -90.28,
+    -168.1,
+    -88.3
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "引違い窓",
+   "op": "window",
+   "width": 1820,
+   "note": "樹脂窓 半外付 アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE055.jww",
+   "bbox": [
+    -159.65,
+    -90.28,
+    -140.35,
+    -88.3
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "引違い窓",
+   "op": "window",
+   "width": 1870,
+   "note": "樹脂窓 半外付 アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE055.jww",
+   "bbox": [
+    -132.9,
+    -90.28,
+    -113.1,
+    -88.3
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "縦すべり窓",
+   "op": "window",
+   "width": 300,
+   "note": "樹脂窓 縦すべり 単窓 T アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE022.jww",
+   "bbox": [
+    -129.04,
+    -145.19,
+    -124.94,
+    -141.11
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "縦すべり窓",
+   "op": "window",
+   "width": 400,
+   "note": "樹脂窓 縦すべり 単窓 T アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE022.jww",
+   "bbox": [
+    -103.54,
+    -145.19,
+    -98.44,
+    -140.11
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "縦すべり窓",
+   "op": "window",
+   "width": 500,
+   "note": "樹脂窓 縦すべり 単窓 T アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE022.jww",
+   "bbox": [
+    -78.04,
+    -145.19,
+    -71.94,
+    -139.11
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "縦すべり窓",
+   "op": "window",
+   "width": 640,
+   "note": "樹脂窓 縦すべり 単窓 T アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE022.jww",
+   "bbox": [
+    -52.74,
+    -145.19,
+    -45.24,
+    -137.71
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "縦すべり窓",
+   "op": "window",
+   "width": 730,
+   "note": "樹脂窓 縦すべり 単窓 T アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE022.jww",
+   "bbox": [
+    -27.19,
+    -145.19,
+    -18.79,
+    -136.81
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "縦すべり窓",
+   "op": "window",
+   "width": 780,
+   "note": "樹脂窓 縦すべり 単窓 T アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE022.jww",
+   "bbox": [
+    -1.44,
+    -145.19,
+    7.46,
+    -136.31
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "FIX窓",
+   "op": "window",
+   "width": 250,
+   "note": "樹脂窓 FIX アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE028.jww",
+   "bbox": [
+    -96.64,
+    -150.9,
+    -94.04,
+    -149.52
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "FIX窓",
+   "op": "window",
+   "width": 300,
+   "note": "樹脂窓 FIX アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE028.jww",
+   "bbox": [
+    -79.47,
+    -150.9,
+    -76.54,
+    -149.52
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "FIX窓",
+   "op": "window",
+   "width": 400,
+   "note": "樹脂窓 FIX アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE028.jww",
+   "bbox": [
+    -62.47,
+    -150.9,
+    -58.87,
+    -149.52
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "FIX窓",
+   "op": "window",
+   "width": 500,
+   "note": "樹脂窓 FIX アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE028.jww",
+   "bbox": [
+    -45.47,
+    -150.9,
+    -41.2,
+    -149.52
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "FIX窓",
+   "op": "window",
+   "width": 640,
+   "note": "樹脂窓 FIX アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE028.jww",
+   "bbox": [
+    -28.6,
+    -150.9,
+    -23.4,
+    -149.52
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "FIX窓",
+   "op": "window",
+   "width": 730,
+   "note": "樹脂窓 FIX アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE028.jww",
+   "bbox": [
+    -11.57,
+    -150.9,
+    -5.77,
+    -149.52
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "FIX窓",
+   "op": "window",
+   "width": 780,
+   "note": "樹脂窓 FIX アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE028.jww",
+   "bbox": [
+    5.6,
+    -150.9,
+    11.73,
+    -149.52
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "FIX窓",
+   "op": "window",
+   "width": 870,
+   "note": "樹脂窓 FIX アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE028.jww",
+   "bbox": [
+    22.63,
+    -150.9,
+    29.36,
+    -149.52
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "FIX窓",
+   "op": "window",
+   "width": 1000,
+   "note": "樹脂窓 FIX アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE028.jww",
+   "bbox": [
+    39.53,
+    -150.9,
+    47.13,
+    -149.52
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "FIX窓",
+   "op": "window",
+   "width": 1200,
+   "note": "樹脂窓 FIX アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE028.jww",
+   "bbox": [
+    56.2,
+    -150.9,
+    65.13,
+    -149.52
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "FIX窓",
+   "op": "window",
+   "width": 1235,
+   "note": "樹脂窓 FIX アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE028.jww",
+   "bbox": [
+    74.08,
+    -150.9,
+    83.25,
+    -149.52
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "FIX窓",
+   "op": "window",
+   "width": 1370,
+   "note": "樹脂窓 FIX アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE062.jww",
+   "bbox": [
+    -151.4,
+    -213.69,
+    -136.6,
+    -211.92
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "FIX窓",
+   "op": "window",
+   "width": 1500,
+   "note": "樹脂窓 FIX アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE062.jww",
+   "bbox": [
+    -127.79,
+    -213.69,
+    -111.69,
+    -211.92
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "FIX窓",
+   "op": "window",
+   "width": 1640,
+   "note": "樹脂窓 FIX アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE062.jww",
+   "bbox": [
+    -100.75,
+    -213.69,
+    -83.25,
+    -211.92
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "FIX窓",
+   "op": "window",
+   "width": 1690,
+   "note": "樹脂窓 FIX アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE062.jww",
+   "bbox": [
+    -73.0,
+    -213.69,
+    -55.0,
+    -211.92
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "FIX窓",
+   "op": "window",
+   "width": 1870,
+   "note": "樹脂窓 FIX アングル付 複層ガラス",
+   "file": "LIXIL/LSMKE062.jww",
+   "bbox": [
+    -45.9,
+    -213.69,
+    -26.1,
+    -211.92
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "ラシッサ",
+   "kind": "両開き",
+   "op": "double_swing",
+   "width": 734,
+   "note": "クローゼット 両開き戸 ノンケーシング",
+   "file": "LIXIL/LILAC004.jww",
+   "bbox": [
+    -168.52,
+    -162.02,
+    -153.24,
+    -159.42
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "ラシッサ",
+   "kind": "折戸",
+   "op": "folding",
+   "width": 734,
+   "note": "クローゼット 折戸 フリータイプ（枠あり） ノンケーシング見込み90",
+   "file": "LIXIL/LILAC001.jww",
+   "bbox": [
+    -55.6,
+    -133.8,
+    -40.4,
+    -131.4
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "ラシッサ",
+   "kind": "折戸",
+   "op": "folding",
+   "width": 1644,
+   "note": "クローゼット 折戸 フリータイプ（枠あり） ノンケーシング見込み90",
+   "file": "LIXIL/LILAC001.jww",
+   "bbox": [
+    -55.6,
+    -150.3,
+    -22.2,
+    -147.9
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "ジエスタ2",
+   "kind": "玄関片開き",
+   "op": "entrance",
+   "width": 924,
+   "note": "玄関ドア 非防火 k2仕様 片開き C型",
+   "file": "LIXIL/LDGDG032.jww",
+   "bbox": [
+    -242.4,
+    -185.88,
+    -221.56,
+    -166.57
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "ジエスタ2",
+   "kind": "玄関親子",
+   "op": "entrance",
+   "width": 1240,
+   "note": "玄関ドア 非防火 k2仕様 親子 C型",
+   "file": "LIXIL/LDGDG038.jww",
+   "bbox": [
+    -245.58,
+    -185.9,
+    -218.42,
+    -166.58
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "ラシッサ",
+   "kind": "引違い戸",
+   "op": "sliding",
+   "width": 1644,
+   "note": "クローゼット 引違いタイプ ノンケーシング",
+   "file": "LIXIL/LILAC005.jww",
+   "bbox": [
+    -176.67,
+    -160.95,
+    -143.19,
+    -158.05
+   ],
+   "base_shift_mm": 1.12
+  },
+  {
+   "maker": "ユーザー",
+   "series": "部品",
+   "kind": "UBドア",
+   "op": "ub",
+   "width": 774,
+   "note": "ユーザーの部品（折戸の開閉線を開き戸の形に変更）。手直し版1F 2026-10-22 から切り出し",
+   "file": "ユーザー/UBドア_W774.jww",
+   "ready": true,
+   "offset_mm": 29
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "横すべり窓",
+   "op": "window",
+   "width": 300,
+   "note": "樹脂窓 横すべり出し 単窓S型 アングル無 複層ガラス",
+   "file": "LIXIL/LSMKE024.jww",
+   "bbox": [
+    -267.81,
+    -170.1,
+    -260.21,
+    -167.16
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "横すべり窓",
+   "op": "window",
+   "width": 400,
+   "note": "樹脂窓 横すべり出し 単窓S型 アングル無 複層ガラス",
+   "file": "LIXIL/LSMKE024.jww",
+   "bbox": [
+    -216.81,
+    -170.1,
+    -207.21,
+    -167.16
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "横すべり窓",
+   "op": "window",
+   "width": 500,
+   "note": "樹脂窓 横すべり出し 単窓S型 アングル無 複層ガラス",
+   "file": "LIXIL/LSMKE024.jww",
+   "bbox": [
+    -165.81,
+    -170.1,
+    -154.21,
+    -167.16
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "横すべり窓",
+   "op": "window",
+   "width": 640,
+   "note": "樹脂窓 横すべり出し 単窓S型 アングル無 複層ガラス",
+   "file": "LIXIL/LSMKE024.jww",
+   "bbox": [
+    -115.21,
+    -170.1,
+    -100.81,
+    -167.16
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "横すべり窓",
+   "op": "window",
+   "width": 730,
+   "note": "樹脂窓 横すべり出し 単窓S型 アングル無 複層ガラス",
+   "file": "LIXIL/LSMKE024.jww",
+   "bbox": [
+    -64.11,
+    -170.1,
+    -47.91,
+    -167.16
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "横すべり窓",
+   "op": "window",
+   "width": 780,
+   "note": "樹脂窓 横すべり出し 単窓S型 アングル無 複層ガラス",
+   "file": "LIXIL/LSMKE024.jww",
+   "bbox": [
+    -12.61,
+    -170.1,
+    4.59,
+    -167.16
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "横すべり窓",
+   "op": "window",
+   "width": 1235,
+   "note": "樹脂窓 横すべり出し 単窓S型 アングル無 複層ガラス",
+   "file": "LIXIL/LSMKE024.jww",
+   "bbox": [
+    36.84,
+    -170.1,
+    63.14,
+    -167.16
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "横すべり窓",
+   "op": "window",
+   "width": 1640,
+   "note": "樹脂窓 横すべり出し 単窓S型 アングル無 複層ガラス",
+   "file": "LIXIL/LSMKE024.jww",
+   "bbox": [
+    102.79,
+    -170.1,
+    137.19,
+    -167.16
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "横すべり窓",
+   "op": "window",
+   "width": 1690,
+   "note": "樹脂窓 横すべり出し 単窓S型 アングル無 複層ガラス",
+   "file": "LIXIL/LSMKE024.jww",
+   "bbox": [
+    186.29,
+    -170.1,
+    221.69,
+    -167.16
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "縦すべり+FIX窓",
+   "op": "window",
+   "width": 1235,
+   "note": "樹脂窓 縦すべり出し 連窓TF型 アングル無 複層ガラス",
+   "file": "LIXIL/LSMKE023.jww",
+   "bbox": [
+    -84.72,
+    5.81,
+    -71.27,
+    11.88
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "縦すべり+FIX窓",
+   "op": "window",
+   "width": 1640,
+   "note": "樹脂窓 縦すべり出し 連窓TF型 アングル無 複層ガラス",
+   "file": "LIXIL/LSMKE023.jww",
+   "bbox": [
+    -61.75,
+    5.81,
+    -44.25,
+    13.28
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "EW",
+   "kind": "縦すべり+FIX窓",
+   "op": "window",
+   "width": 1690,
+   "note": "樹脂窓 縦すべり出し 連窓TF型 アングル無 複層ガラス",
+   "file": "LIXIL/LSMKE023.jww",
+   "bbox": [
+    -37.0,
+    5.81,
+    -19.0,
+    13.28
+   ]
+  },
+  {
+   "maker": "LIXIL",
+   "series": "ラシッサ",
+   "kind": "片引戸",
+   "op": "sliding",
+   "width": 1454,
+   "note": "W1644（LILAH001）を伸縮。中方立と扉の端は-64、戸袋の端は-190（ユーザーのプラン3 1F 修正版の W1454：枠外から中方立744〜778・戸袋の端1430〜1454、10/27 測り直し）",
+   "file": "LIXIL/LILAH001.jww",
+   "bbox": [
+    -176.0,
+    -166.3,
+    -141.8,
+    -162.0
+   ],
+   "base_shift_mm": 1.12,
+   "stretch_mm": [[480, -64], [1300, -126]]
+  }
+ ]
+}

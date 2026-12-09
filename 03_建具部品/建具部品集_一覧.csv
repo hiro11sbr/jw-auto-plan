@@ -1,0 +1,50 @@
+﻿ファイル,ブロック名,メーカー,シリーズ,種類,幅W,柱芯から枠外まで,柱芯々,備考,元データ,元データ取得日,元データ公開日,商品ページ
+部品集_室内ドア.jww,LIXIL_ラシッサ_片開き_W648,LIXIL,ラシッサ,片開き,648,65.0,910,トイレドア ノンケーシング（小さめの開口に使う）,LIXIL/LILAD010.jww,2026-10-23,"Sat, 20 Jun 2026 11:52:43 GMT",https://cad.biz-lixil.com/product/CBMP_4359482
+部品集_室内ドア.jww,LIXIL_ラシッサ_両開き_W734,LIXIL,ラシッサ,両開き,734,65.0,910,クローゼット 両開き戸 ノンケーシング,LIXIL/LILAC004.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:43 GMT",https://cad.biz-lixil.com/product/CBMP_4359473
+部品集_室内ドア.jww,LIXIL_ラシッサ_片開き_W778,LIXIL,ラシッサ,片開き,778,66.0,910,標準ドア ノンケーシング,LIXIL/LILAD009.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:43 GMT",
+部品集_室内ドア.jww,LIXIL_ラシッサ_片引戸_W1454,LIXIL,ラシッサ,片引戸,1454,65.0,1820,W1644（LILAH001）を伸縮。中方立と扉の端は-64、戸袋の端は-190（ユーザーのプラン3 1F 修正版の W1454：枠外から中方立744〜778・戸袋の端1430〜1454、10/27 測り直し）,LIXIL/LILAH001.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:43 GMT",
+部品集_室内ドア.jww,LIXIL_ラシッサ_片引戸_W1644,LIXIL,ラシッサ,片引戸,1644,65.0,1820,Vレール 片引戸 標準タイプ ノンケーシング 引込み部含む,LIXIL/LILAH001.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:43 GMT",
+部品集_室内ドア.jww,LIXIL_ラシッサ_引違い戸_W1644,LIXIL,ラシッサ,引違い戸,1644,65.0,1820,クローゼット 引違いタイプ ノンケーシング,LIXIL/LILAC005.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:43 GMT",https://cad.biz-lixil.com/product/CBMP_4359470
+部品集_室内ドア.jww,LIXIL_ラシッサ_折戸_W734,LIXIL,ラシッサ,折戸,734,65.0,910,クローゼット 折戸 フリータイプ（枠あり） ノンケーシング見込み90,LIXIL/LILAC001.jww,2026-10-26,,
+部品集_室内ドア.jww,LIXIL_ラシッサ_折戸_W1644,LIXIL,ラシッサ,折戸,1644,65.0,1820,クローゼット 折戸 フリータイプ（枠あり） ノンケーシング見込み90,LIXIL/LILAC001.jww,2026-10-26,,
+部品集_玄関ドア.jww,LIXIL_ジエスタ2_玄関片開き_W924,LIXIL,ジエスタ2,玄関片開き,924,65.0,1365,玄関ドア 非防火 k2仕様 片開き C型,LIXIL/LDGDG032.jww,2026-10-22,"Sat, 20 Jun 2026 11:51:47 GMT",https://cad.biz-lixil.com/product/CBMP_5085430
+部品集_玄関ドア.jww,LIXIL_ジエスタ2_玄関親子_W1240,LIXIL,ジエスタ2,玄関親子,1240,65.0,1820,玄関ドア 非防火 k2仕様 親子 C型,LIXIL/LDGDG038.jww,2026-10-22,"Sat, 20 Jun 2026 11:51:47 GMT",https://cad.biz-lixil.com/product/CBMP_5085431
+部品集_窓.jww,LIXIL_EW_引違い窓_W1540,LIXIL,EW,引違い窓,1540,140.0,1820,樹脂窓 半外付 アングル付 複層ガラス,LIXIL/LSMKE001.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:45 GMT",https://cad.biz-lixil.com/product/CBMP_5087143
+部品集_窓.jww,LIXIL_EW_引違い窓_W1640,LIXIL,EW,引違い窓,1640,90.0,1820,樹脂窓 半外付 アングル付 複層ガラス,LIXIL/LSMKE001.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:45 GMT",https://cad.biz-lixil.com/product/CBMP_5087143
+部品集_窓.jww,LIXIL_EW_引違い窓_W1690,LIXIL,EW,引違い窓,1690,65.0,1820,樹脂窓 半外付 アングル付 複層ガラス,LIXIL/LSMKE055.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_5087143
+部品集_窓.jww,LIXIL_EW_引違い窓_W1820,LIXIL,EW,引違い窓,1820,227.5,2275,樹脂窓 半外付 アングル付 複層ガラス,LIXIL/LSMKE055.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_5087143
+部品集_窓.jww,LIXIL_EW_引違い窓_W1870,LIXIL,EW,引違い窓,1870,202.5,2275,樹脂窓 半外付 アングル付 複層ガラス,LIXIL/LSMKE055.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_5087143
+部品集_窓.jww,LIXIL_EW_縦すべり窓_W300,LIXIL,EW,縦すべり窓,300,77.5,455,樹脂窓 縦すべり 単窓 T アングル付 複層ガラス,LIXIL/LSMKE022.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359657
+部品集_窓.jww,LIXIL_EW_縦すべり窓_W400,LIXIL,EW,縦すべり窓,400,255.0,910,樹脂窓 縦すべり 単窓 T アングル付 複層ガラス,LIXIL/LSMKE022.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359657
+部品集_窓.jww,LIXIL_EW_縦すべり窓_W500,LIXIL,EW,縦すべり窓,500,205.0,910,樹脂窓 縦すべり 単窓 T アングル付 複層ガラス,LIXIL/LSMKE022.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359657
+部品集_窓.jww,LIXIL_EW_縦すべり窓_W640,LIXIL,EW,縦すべり窓,640,135.0,910,樹脂窓 縦すべり 単窓 T アングル付 複層ガラス,LIXIL/LSMKE022.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359657
+部品集_窓.jww,LIXIL_EW_縦すべり窓_W730,LIXIL,EW,縦すべり窓,730,90.0,910,樹脂窓 縦すべり 単窓 T アングル付 複層ガラス,LIXIL/LSMKE022.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359657
+部品集_窓.jww,LIXIL_EW_縦すべり窓_W780,LIXIL,EW,縦すべり窓,780,65.0,910,樹脂窓 縦すべり 単窓 T アングル付 複層ガラス,LIXIL/LSMKE022.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359657
+部品集_窓.jww,LIXIL_EW_FIX窓_W250,LIXIL,EW,FIX窓,250,102.5,455,樹脂窓 FIX アングル付 複層ガラス,LIXIL/LSMKE028.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359648
+部品集_窓.jww,LIXIL_EW_FIX窓_W300,LIXIL,EW,FIX窓,300,77.5,455,樹脂窓 FIX アングル付 複層ガラス,LIXIL/LSMKE028.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359648
+部品集_窓.jww,LIXIL_EW_FIX窓_W400,LIXIL,EW,FIX窓,400,255.0,910,樹脂窓 FIX アングル付 複層ガラス,LIXIL/LSMKE028.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359648
+部品集_窓.jww,LIXIL_EW_FIX窓_W500,LIXIL,EW,FIX窓,500,205.0,910,樹脂窓 FIX アングル付 複層ガラス,LIXIL/LSMKE028.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359648
+部品集_窓.jww,LIXIL_EW_FIX窓_W640,LIXIL,EW,FIX窓,640,135.0,910,樹脂窓 FIX アングル付 複層ガラス,LIXIL/LSMKE028.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359648
+部品集_窓.jww,LIXIL_EW_FIX窓_W730,LIXIL,EW,FIX窓,730,90.0,910,樹脂窓 FIX アングル付 複層ガラス,LIXIL/LSMKE028.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359648
+部品集_窓.jww,LIXIL_EW_FIX窓_W780,LIXIL,EW,FIX窓,780,65.0,910,樹脂窓 FIX アングル付 複層ガラス,LIXIL/LSMKE028.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359648
+部品集_窓.jww,LIXIL_EW_FIX窓_W870,LIXIL,EW,FIX窓,870,247.5,1365,樹脂窓 FIX アングル付 複層ガラス,LIXIL/LSMKE028.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359648
+部品集_窓.jww,LIXIL_EW_FIX窓_W1000,LIXIL,EW,FIX窓,1000,182.5,1365,樹脂窓 FIX アングル付 複層ガラス,LIXIL/LSMKE028.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359648
+部品集_窓.jww,LIXIL_EW_FIX窓_W1200,LIXIL,EW,FIX窓,1200,82.5,1365,樹脂窓 FIX アングル付 複層ガラス,LIXIL/LSMKE028.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359648
+部品集_窓.jww,LIXIL_EW_FIX窓_W1235,LIXIL,EW,FIX窓,1235,65.0,1365,樹脂窓 FIX アングル付 複層ガラス,LIXIL/LSMKE028.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359648
+部品集_窓.jww,LIXIL_EW_FIX窓_W1370,LIXIL,EW,FIX窓,1370,225.0,1820,樹脂窓 FIX アングル付 複層ガラス,LIXIL/LSMKE062.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359648
+部品集_窓.jww,LIXIL_EW_FIX窓_W1500,LIXIL,EW,FIX窓,1500,160.0,1820,樹脂窓 FIX アングル付 複層ガラス,LIXIL/LSMKE062.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359648
+部品集_窓.jww,LIXIL_EW_FIX窓_W1640,LIXIL,EW,FIX窓,1640,90.0,1820,樹脂窓 FIX アングル付 複層ガラス,LIXIL/LSMKE062.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359648
+部品集_窓.jww,LIXIL_EW_FIX窓_W1690,LIXIL,EW,FIX窓,1690,65.0,1820,樹脂窓 FIX アングル付 複層ガラス,LIXIL/LSMKE062.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359648
+部品集_窓.jww,LIXIL_EW_FIX窓_W1870,LIXIL,EW,FIX窓,1870,202.5,2275,樹脂窓 FIX アングル付 複層ガラス,LIXIL/LSMKE062.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359648
+部品集_窓.jww,LIXIL_EW_横すべり窓_W300,LIXIL,EW,横すべり窓,300,77.5,455,樹脂窓 横すべり出し 単窓S型 アングル無 複層ガラス,LIXIL/LSMKE024.jww,2026-10-23,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359653
+部品集_窓.jww,LIXIL_EW_横すべり窓_W400,LIXIL,EW,横すべり窓,400,255.0,910,樹脂窓 横すべり出し 単窓S型 アングル無 複層ガラス,LIXIL/LSMKE024.jww,2026-10-23,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359653
+部品集_窓.jww,LIXIL_EW_横すべり窓_W500,LIXIL,EW,横すべり窓,500,205.0,910,樹脂窓 横すべり出し 単窓S型 アングル無 複層ガラス,LIXIL/LSMKE024.jww,2026-10-23,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359653
+部品集_窓.jww,LIXIL_EW_横すべり窓_W640,LIXIL,EW,横すべり窓,640,135.0,910,樹脂窓 横すべり出し 単窓S型 アングル無 複層ガラス,LIXIL/LSMKE024.jww,2026-10-23,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359653
+部品集_窓.jww,LIXIL_EW_横すべり窓_W730,LIXIL,EW,横すべり窓,730,90.0,910,樹脂窓 横すべり出し 単窓S型 アングル無 複層ガラス,LIXIL/LSMKE024.jww,2026-10-23,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359653
+部品集_窓.jww,LIXIL_EW_横すべり窓_W780,LIXIL,EW,横すべり窓,780,65.0,910,樹脂窓 横すべり出し 単窓S型 アングル無 複層ガラス,LIXIL/LSMKE024.jww,2026-10-23,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359653
+部品集_窓.jww,LIXIL_EW_横すべり窓_W1235,LIXIL,EW,横すべり窓,1235,65.0,1365,樹脂窓 横すべり出し 単窓S型 アングル無 複層ガラス,LIXIL/LSMKE024.jww,2026-10-23,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359653
+部品集_窓.jww,LIXIL_EW_横すべり窓_W1640,LIXIL,EW,横すべり窓,1640,90.0,1820,樹脂窓 横すべり出し 単窓S型 アングル無 複層ガラス,LIXIL/LSMKE024.jww,2026-10-23,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359653
+部品集_窓.jww,LIXIL_EW_横すべり窓_W1690,LIXIL,EW,横すべり窓,1690,65.0,1820,樹脂窓 横すべり出し 単窓S型 アングル無 複層ガラス,LIXIL/LSMKE024.jww,2026-10-23,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_4359653
+部品集_窓.jww,LIXIL_EW_縦すべり+FIX窓_W1235,LIXIL,EW,縦すべり+FIX窓,1235,65.0,1365,樹脂窓 縦すべり出し 連窓TF型 アングル無 複層ガラス,LIXIL/LSMKE023.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_5087127
+部品集_窓.jww,LIXIL_EW_縦すべり+FIX窓_W1640,LIXIL,EW,縦すべり+FIX窓,1640,90.0,1820,樹脂窓 縦すべり出し 連窓TF型 アングル無 複層ガラス,LIXIL/LSMKE023.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_5087127
+部品集_窓.jww,LIXIL_EW_縦すべり+FIX窓_W1690,LIXIL,EW,縦すべり+FIX窓,1690,65.0,1820,樹脂窓 縦すべり出し 連窓TF型 アングル無 複層ガラス,LIXIL/LSMKE023.jww,2026-10-22,"Sat, 20 Jun 2026 11:52:46 GMT",https://cad.biz-lixil.com/product/CBMP_5087127
